@@ -1,0 +1,83 @@
+# OS - Assignment 2
+Name: momen tarek 
+ID:24100458 
+## Exercise 1: fork() (process_creation.c)
+**What:**
+The fork() system call creates a child process.
+It returns 0 in the child and the child's PID in the parent.
+
+**Why:**
+To understand how a new process is created.
+
+**Result:**
+The program displayed the parent and child process IDs.
+
+## Exercises 2-4: Background Processes and Signals
+
+**What:**
+- `sleep 300 &` runs a process in the background.
+- `jobs` displays background jobs.
+- `ps aux | grep sleep` finds the sleep process.
+- `kill PID` terminates the process.
+- `kill -STOP PID` suspends the process.
+- `kill -CONT PID` resumes the process.
+
+**Why:**
+To understand how Linux manages running processes.
+
+## Exercise 5: Linker (file1.c, file2.c)
+**What:**
+file1.c defines the hello() function.
+file2.c calls hello() from main().
+
+**Why:**
+To demonstrate how the linker connects function calls between different source files.
+
+**Command:**
+`gcc file1.c file2.c -o output_program`
+
+**Result:**
+`Hello from modified file1!`
+
+## Exercise 6: Loader (simple_program.c)
+
+**What:**
+The program uses printf() to display a message.
+The ldd command shows the shared libraries required by the executable.
+
+**Command:**
+`ldd simple_program`
+
+**Why:**
+To understand which shared libraries a program needs at runtime.
+
+## Linker and Loader
+
+**Linker:**
+Combines object files, resolves function references, and produces an executable.
+A missing function definition can cause an "undefined reference" error.
+
+**Loader:**
+Loads the executable and its required shared libraries into memory when the program starts.
+
+The linker works during build time, while the loader works at runtime.
+
+## Makefile
+
+- `make`: Builds the three programs.
+- `make run`: Builds and runs the programs, then displays shared libraries.
+- `make clean`: Deletes the compiled executable files.
+
+## Abbreviations
+
+- PID = Process ID.
+- ps = Process Status.
+- ldd = Lists dynamic dependencies.
+- libc = C Standard Library.
+- .o = Object File.
+- gcc = GNU Compiler Collection.
+- SIGTERM = Signal used to terminate a process.
+- SIGSTOP = Signal used to suspend a process.
+- SIGCONT = Signal used to resume a process.
+- STAT = Process State.
+- vdso = Virtual Dynamic Shared Object.
